@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary - Deep Agricultural Green (Trust, Growth, Organic) */
+  --color-primary-50: #f1f7f5;
+  --color-primary-100: #dcece5;
+  --color-primary-200: #bbdbcc;
+  --color-primary-300: #91c2b0;
+  --color-primary-400: #65a18a;
+  --color-primary-500: #42826c;
+  --color-primary-600: #306855;
+  --color-primary-700: #275344;
+  --color-primary-800: #224338;
+  --color-primary-900: #1d382f;
+  --color-primary-950: #0f201b;
+
+  /* Accent - Earthy Gold/Harvest (Premium, Certifications, Highlights) */
+  --color-accent-50: #fdfaf4;
+  --color-accent-100: #fbf3e2;
+  --color-accent-200: #f5e1c0;
+  --color-accent-300: #eec996;
+  --color-accent-400: #e6aa63;
+  --color-accent-500: #df913c;
+  --color-accent-600: #d1782e;
+  --color-accent-700: #ae5c26;
+  --color-accent-800: #8c4925;
+  --color-accent-900: #713e22;
+  --color-accent-950: #3d1e0e;
+
+  /* Surface / Neutral - Crisp Corporate Slate */
+  --color-surface-50: #f9fafb;
+  --color-surface-100: #f3f4f6;
+  --color-surface-200: #e5e7eb;
+  --color-surface-300: #d1d5db;
+  --color-surface-800: #1f2937;
+  --color-surface-900: #111827;
+  --color-surface-950: #030712;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Refined Shadows */
+  --shadow-subtle: 0 4px 20px -4px rgba(0, 0, 0, 0.04);
+  --shadow-premium: 0 16px 40px -12px rgba(0, 0, 0, 0.06);
+  --shadow-floating: 0 24px 60px -16px rgba(0, 0, 0, 0.08);
+}
+
+/* Scroll Reveal Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  
+  .animate-fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Global Reset & Base Typography Hierarchy */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply text-surface-800 bg-surface-50 antialiased font-sans selection:bg-primary-200 selection:text-primary-950;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-surface-950;
+  }
+}
+
+/* Custom UI Components Patterns */
+@layer components {
+  /* Container Constraints */
+  .container-premium {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full;
+  }
+
+  /* Sophisticated Card Border */
+  .border-premium {
+    @apply border border-surface-200/80 backdrop-blur-sm bg-white/95;
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
